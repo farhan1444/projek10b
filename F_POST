@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Form Input Data</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #eaf7e9;
+        padding: 20px;
+    }
+    .container {
+        background: white;
+        padding: 25px;
+        width: 420px;
+        margin: auto;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    label {
+        font-weight: bold;
+    }
+    input, select, textarea {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        margin-bottom: 15px;
+        border-radius: 6px;
+        border: 1px solid #7ac27d;
+    }
+    .btn {
+        background: #4CAF50;
+        color: white;
+        padding: 10px;
+        border: none;
+        width: 100%;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+    .btn:hover{
+        background: #45a049;
+    }
+</style>
+
+<script>
+function formatNIMAuto() {
+    let input = document.getElementById("nim");
+    let v = input.value.replace(/\./g, "");
+
+    let result = "";
+
+    if (v.length > 0) result += v.substring(0,3);
+    if (v.length >= 3) result += ".";
+
+    if (v.length > 3) result += v.substring(3,7);
+    if (v.length >= 7) result += ".";
+
+    if (v.length > 7) result += v.substring(7,12);
+
+    input.value = result;
+}
+</script>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2 style="text-align:center; color:#2e8b57;">Form Input Data Mahasiswa</h2>
+
+<form action="proses_post_sanitasi.php" method="POST">
+
+    <label>NIM</label>
+    <input type="text" id="nim" name="nim" oninput="formatNIMAuto()" required>
+
+    <label>Nama</label>
+    <input type="text" name="nama" required>
+
+    <label>Umur</label>
+    <input type="number" name="umur" required>
+
+    <label>Tempat Lahir</label>
+    <input type="text" name="tempat_lahir" required>
+
+    <label>Tanggal Lahir</label>
+    <input type="date" name="tanggal_lahir" required>
+
+    <label>No HP</label>
+    <input type="text" name="no_hp" required>
+
+    <label>Alamat</label>
+    <textarea name="alamat" required></textarea>
+
+    <label>Email</label>
+    <input type="email" name="email" required>
+
+    <label>Hobi</label>
+    <input type="text" name="hobi" required>
+
+    <label>Status Kawin</label>
+    <select name="status_kawin" required>
+        <option value="">--Pilih--</option>
+        <option value="Belum Kawin">Belum Kawin</option>
+        <option value="Kawin">Kawin</option>
+        <option value="Cerai">Cerai</option>
+    </select>
+
+    <label>Jenis Kelamin</label>
+    <select name="jenis_kelamin" required>
+        <option value="">--Pilih--</option>
+        <option value="Laki-laki">Laki-laki</option>
+        <option value="Perempuan">Perempuan</option>
+    </select>
+
+    <button class="btn" type="submit">Kirim</button>
+
+</form>
+
+</div>
+
+</body>
+</html>
